@@ -1,117 +1,126 @@
-Objective:
+# Lab 6: Dynamic Memory - Dice Rolling Simulator 🎲
 
-    Practice dynamic memory allocation using new and delete in C++.
+A C++ program that demonstrates dynamic memory allocation, pointer arithmetic, and command-line argument processing through a dice rolling simulation.
 
-    Work with arrays of random values, compute averages, and practice pointer arithmetic.
+## 📖 Overview
 
-    Gain experience in modular programming using header and implementation files.
+This program simulates rolling multiple dice and calculates statistical averages using dynamically allocated arrays. It showcases proper memory management practices in C++ and modular programming design.
 
-    Learn to use command-line arguments and compile with a Makefile.
+## ✨ Features
 
-Step 1 – Setup files
+- **Dynamic Memory Allocation**: Uses `new` and `delete[]` for runtime array creation
+- **Command-line Interface**: Accepts parameters for number of rolls and dice sides
+- **Statistical Analysis**: Computes total, first-half, and second-half averages
+- **Pointer Arithmetic**: Demonstrates array manipulation using pointers
+- **Input Validation**: Checks for valid arguments and reasonable roll counts
+- **Clean Output**: Formats results with 20 values per line
 
-Create the following files in your project folder(You project folder name should follow this format firstname_lastname_Lab6):
+## 🚀 How to Build
 
-    main.cpp → Contains the main program and logic for averages.
+Compile the program using the included Makefile:
 
-    Functions.cpp → Contains function implementations.
+```bash
+make
+```
 
-    Functions.hpp → Contains function declarations (prototypes).
+Clean build artifacts:
 
-    Makefile → To compile your program.
+```bash
+make clean
+```
 
-Step 2 – Create header file (Functions.h)
+## 💻 Usage
 
-    Declare the functions you will use:
+Run the program with two arguments:
 
-        int* doManyRolls(int numRolls, int numSides); → generates random rolls.
+```bash
+./main <numRolls> <numSides>
+```
 
-        void printRolls(const int* rolls, int numRolls); → prints all rolls.
+**Parameters:**
+- `numRolls` - Number of dice to roll (max 100)
+- `numSides` - Number of sides on each die
 
-        float computeAverage(const int* rolls, int numRolls); → computes average of rolls.
+**Examples:**
 
-Step 3 – Implement functions (Functions.cpp)
+```bash
+# Roll 20 six-sided dice (standard d6)
+./main 20 6
 
-    doManyRolls()
+# Roll 50 twenty-sided dice (d20)
+./main 50 20
 
-        Dynamically allocate an array: int* rolls = new int[numRolls];
+# Roll 100 hundred-sided dice
+./main 100 100
+```
 
-        Fill array with random numbers between 1 and numSides:
-        rolls[i] = rand() % numSides + 1;
+## 📊 Sample Output
 
-        Return the pointer to the array.
+```
+Rolling 20 dice with 6 sides each...
 
-    printRolls()
+All rolls:
+1 2 2 3 4 6 6 6 3 5 3 3 2 5 5 6 6 1 2 2 
 
-        Print all values in the array. (Optional: print 20 values per line.)
+Total average: 3.65
+First half average (first 10 rolls): 3.8
+Second half average (last 10 rolls): 3.5
 
-    computeAverage()
+Memory successfully freed.
+```
 
-        Compute sum of all array elements.
+## 🏗️ Project Structure
 
-        Divide sum by number of elements to get average.
+```
+.
+├── main.cpp          # Main program with CLI handling
+├── Functions.cpp     # Function implementations
+├── Functions.hpp     # Function declarations with documentation
+└── Makefile         # Build configuration
+```
 
-Step 4 – Implement main.cpp
+## 🔧 Core Functions
 
-    Command-line arguments:
+### `doManyRolls(int numRolls, int numSides)`
+Dynamically allocates an array and fills it with random dice roll values.
 
-        Check that the user entered two arguments: numRolls and numSides.
+**Returns:** Pointer to dynamically allocated integer array
 
-        Convert arguments to integers using std::atoi().
+### `printRolls(const int* rolls, int numRolls)`
+Prints all dice roll values to console (20 per line).
 
-    Seed random number generator:
-    srand(static_cast<unsigned int>(time(0)));
+### `computeAverage(const int* rolls, int numRolls)`
+Calculates the arithmetic mean of all values in the array.
 
-    Call doManyRolls() to get dynamically allocated array of rolls.
+**Returns:** Average as a float
 
-    Compute averages:
+## 🎯 Key Concepts Demonstrated
 
-        Total average: all rolls
+- ✅ Dynamic memory allocation with `new` operator
+- ✅ Proper memory cleanup with `delete[]`
+- ✅ Command-line argument parsing
+- ✅ Pointer arithmetic for array subdivision
+- ✅ Random number generation with seeding
+- ✅ Modular code organization (header/implementation separation)
+- ✅ Input validation and error handling
 
-        First half average: first half of array
+## ⚠️ Constraints
 
-        Second half average: second half of array
+- Maximum of 100 rolls to keep output readable
+- Both `numRolls` and `numSides` must be positive integers
+- Memory is automatically freed before program exit
 
-        Use pointer arithmetic if desired: rolls + numRolls / 2
+## 🛠️ Technical Details
 
-    Print results to the console.
+**Compiler:** g++  
+**Standard:** C++11  
+**Flags:** `-Wall -std=c++11`
 
-    Free memory at the end using delete[] rolls;.
+## 📝 Notes
 
-Step 5 – Create Makefile
+The program seeds the random number generator with the current time, so each run produces different results. For a d20 (20-sided die), the expected average over many rolls is approximately 10.5.
 
-    Compile your program with:
-    make ./lab4 <numRolls> <numSides>
+---
 
-    Clean object files with:
-    make clean
-
-Step 6 – Test program
-
-    Large number of rolls:
-    ./lab6 1000000 20 # Average should be ~10.5
-
-    Wide range rolls:
-    ./lab6 20 1000000 # Values will vary widely
-
-Step 7 – Submission
-
-    Zip the folder containing (You project folder name should follow this format firstname_lastname_Lab):
-
-        main.cpp
-
-        Functions.cpp
-
-        Functions.hpp
-
-        Makefile
-
-✅ Tips
-
-    Always check if memory is freed.
-
-    Use rand() correctly and seed it with srand(time(0)).
-
-    Test with small numbers first to ensure correctness.
-
-<img width="481" height="429" alt="image" src="https://github.com/user-attachments/assets/2808321c-1d7e-4cdf-9634-dfdcaa34c72c" />
+**Lab Assignment:** OOP Class - Lab 6  
+**Topic:** Dynamic Memory Management in C++
